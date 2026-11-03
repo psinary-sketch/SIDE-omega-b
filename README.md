@@ -1,30 +1,16 @@
 # SIDE-omega-b
 
-**The PLACE TO STAND Research Programme — Ω_b Derivation Kernel**
+SIDE-omega-b compiles a pair of naturals computed from a tuple the file defines. Statements at 9c80279:
+
+    theorem omega_b_equals_4_over_81 : arithmeticSubstrate.omega = ⟨4, 81⟩ (SIDEOmegaB/Theorem.lean :130)
+    def arithmeticSubstrate : Formation (SIDEOmegaB/Theorem.lean :114)
+    def Formation.omega (f : Formation) : OmegaPrediction (SIDEOmegaB/Theorem.lean :100)
+
+The pair is ⟨4, 81⟩. Its reading as Ω_b and as the last step of a derivation chain is the paper's: no statement names Ω_b or a chain.
 
 J. York Seale (ORCID: 0009-0008-7993-0310)
 
 ## Purpose
-
-This kernel formalizes the **final arithmetic step** of the Ω_b
-derivation chain in vanilla Lean 4 with no Mathlib dependency, no
-`sorry`, and no axioms.
-
-The derivation chain:
-
-```
-  ℤ as base algebra
-  → {2, 3} as the smallest primes
-  → Størmer's theorem (1897) on consecutive {2, 3}-smooth integers
-  → formation tuple (n₁, n₂, n₃, n₄) = (2, 3, 2, 0)
-  → Ω formula Ω = n₁^{n₃} / n₂^{n₁ + n₃}
-  → Ω = 4 / 81 ≈ 0.04938
-```
-
-Empirical confirmation: Planck 2018 measures Ω_b = 0.04930 ± 0.00066,
-selecting the arithmetic-substrate class at 0.13σ and excluding
-alternative substrate classes (Gravitational, Gauge, Information) at
-18.6σ to 351σ.
 
 Canonical Lean citation: `SIDEOmegaB.omega_b_equals_4_over_81`.
 
@@ -39,7 +25,6 @@ This kernel sits alongside the other PLACE TO STAND kernels:
 - `SIDE-meta`        — parametric SIDESystem template, MechanismClass
                        (CATALOGOS canonical), κ predicate (v0.3)
 - `SIDE-bijection`   — corpus-level Identity-Formation Bijection (v0.1)
-- **`SIDE-omega-b`** — *this kernel*: Ω_b = 4/81 forward derivation
 
 Each kernel is independently auditable, pins its own toolchain
 (`lean-toolchain` here pinned to `leanprover/lean4:v4.29.0-rc8`),
@@ -74,8 +59,7 @@ Nor does this kernel re-derive the **Ω formula** itself.  That
 structural argument is in MATTER_AS_ARITHMETIC_v0_2 §3
 (configuration-space accessibility argument).
 
-What this kernel does is close the **final arithmetic step** of the
-derivation chain in machine-verified form.  Previously,
+Previously,
 "(2, 3, 2, 0) → 4/81" was paper-only.  After this kernel, it is
 machine-verified.
 
@@ -88,7 +72,7 @@ MATTER_AS_ARITHMETIC_v0_2 §2 documents alternative substrate classes:
 - Class C (Gauge):          Ω = 1 / 27
 - Class D (Information):    Ω = 1 / 4
 
-Class A is formalized here.  The specific formation tuples for
+The specific formation tuples for
 Classes B / C / D are not formalized in this kernel pending
 source-paper canonical clarification of which formation components
 vary across classes.
@@ -104,6 +88,4 @@ pinned toolchain.
 
 ## License
 
-MIT.  The Ω_b derivation structure is an empirical prediction from
-the SIDE methodology applied to cosmology; no patent claims are
-encoded in this kernel.
+MIT.
